@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Tracker — Daily Log</title>
+  <meta name="description" content="Log your daily health metrics including time, units, weight, medication, blood pressure and more. Data is saved directly to Google Sheets." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <main class="container">
+    <header class="form-header">
+      <div class="logo-wrap">
+        <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" stroke="url(#logoGrad)" stroke-width="2.5"/>
+          <path d="M12 24h6l4-10 6 20 4-14 3 4h1" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#818cf8"/>
+              <stop offset="1" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">HealthLog</span>
+      </div>
+      <h1>Daily Health Entry</h1>
+      <p class="subtitle">Fill in your metrics below. Data syncs instantly to Google Sheets.</p>
+    </header>
+
+    <form id="healthForm" class="health-form" novalidate>
+
+      <div class="form-grid">
+
+        <!-- Time -->
+        <div class="field-group" id="group-time">
+          <label class="field-label" for="time">
+            <svg class="field-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+            Time <span class="required-badge" aria-hidden="true">Required</span>
+          </label>
+          <input
+            type="time"
+            id="time"
+            name="time"
+            required
+            autocomplete="off"
+            aria-required="true"
+            aria-describedby="time-error"
+          />
+          <div id="time-error" class="error-msg" role="alert" aria-live="polite">
+            <span aria-hidden="true">⚠</span> Please enter a valid time.
+          </div>
+        </div>
+
+        <!-- Auto Date -->
+        <div class="field-group" id="group-date">
+          <label class="field-label" for="autoDate">
+            <svg class="field-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/></svg>
+            Date <span class="auto-badge">Auto-filled</span>
+          </label>
+          <input
+            type="date"
+            id="autoDate"
+            name="autoDate"
+            required
+            autocomplete="off"
+            aria-required="true"
+            aria-describedby="date-error"
+          />
+          <div id="date-error" class="error-msg" role="alert" aria-live="polite">
+            <span aria-hidden="true">⚠</span> Please select a valid date.
+          </div>
+        </div>
+
+        <!-- Units -->
+        <div class="field-group" id="group-units">
+          <label class="field-label" for="units">
+            <svg class="field-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h4v-2H4V6h3V4H3zm10 0v2h3v8h-3v2h4a1 1 0 001-1V5a1 1 0 00-1-1h-4zm-4 3a1 1 0 00-1 1v4a1 1 0 001 1h2a1 1 0 001-1V8a1 1 0 00-1-1H9zm0 2h2v2H9V9z"/></svg>
+            Units <span class="required-badge" aria-hidden="true">Required</span>
+          </label>
+          <span id="units-hint" class="field-hint">Positive whole number</span>
+          <input
+            type="number"
+            id="units"
+            name="units"
+            required
+            min="1"
+            step="1"
+            inputmode="numeric"
+            autocomplete="off"
+            aria-required="true"
+            aria-describedby="units-hint units-error"
+          />
+          <div id="units-error" class="error-msg" role="alert" aria-live="polite">
+            <span aria-hidden="true">⚠</span> Enter a positive whole number.
+          </div>
+        </div>
+
+        <!-- Weight -->
+        <div class="field-group" id="group-weight">
+          <label class="field-label" for="weight">
+            <svg class="field-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 2a4 4 0 00-4 4v1H5a1 1 0 00-.994.89l-1 9A1 1 0 004 18h12a1 1 0 00.994-1.11l-1-9A1 1 0 0015 7h-1V6a4 4 0 00-4-4zm2 5V6a2 2 0 10-4 0v1h4zm-6 3a1 1 0 112 0 1 1 0 01-2 0zm7-1a1 1 0 100 2 1 1 0 000-2z" clip-rule="evenodd"/></svg>
+            Weight <span class="field-optional">(optional)</span>
+          </label>
+          <span id="weight-hint" class="field-hint">Decimals allowed e.g. 72.5</span>
+          <input
+            type="number"
+            id="weight"
+            name="weight"
+            min="0"
+            step="0.1"
+            inputmode="decimal"
+            autocomplete="off"
+            aria-describedby="weight-hint"
+          />
+        </div>
+
+        <!-- Medication -->
+        <div class="field-group field-group--wide" id="group-medication">
+          <label class="field-label" for="medication">
+            <svg class="field-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2a1 1 0 00-.707 1.707L7 4.414v3.758a1 1 0 01-.293.707l-4 4C.817 14.769 2.156 18 4.828 18h10.343c2.673 0 4.012-3.231 2.122-5.121l-4-4A1 1 0 0113 8.172V4.414l.707-.707A1 1 0 0013 2H7zm2 6.172V4h2v4.172a3 3 0 00.879 2.12l1.027 1.028a4 4 0 00-2.171.102l-.47.156a4 4 0 01-2.53 0l-.563-.187a1.994 1.994 0 00-.114-.035l1.063-1.063A3 3 0 009 8.172z" clip-rule="evenodd"/></svg>
+            Medication <span class="field-optional">(optional)</span>
+          </label>
+          <input
+            type="text"
+            id="medication"
+            name="medication"
+            placeholder="e.g. Metformin 500mg"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            maxlength="200"
+          />
+        </div>
+
+        <!-- Blood Pressure -->
+        <div class="field-group" id="group-bp">
+          <label class="field-label" for="bloodPressure">
+            <svg class="field-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/></svg>
+            Blood Pressure <span class="field-optional">(optional)</span>
+          </label>
+          <span id="bp-hint" class="field-hint">Format: 120/80</span>
+          <input
+            type="text"
+            id="bloodPressure"
+            name="bloodPressure"
+            placeholder="Systolic/Diastolic"
+            pattern="^\d{2,3}\/\d{2,3}$"
+            autocomplete="off"
+            aria-describedby="bp-hint bp-error"
+          />
+          <div id="bp-error" class="error-msg" role="alert" aria-live="polite">
+            <span aria-hidden="true">⚠</span> Use format 120/80.
+          </div>
+        </div>
+
+        <!-- Other -->
+        <div class="field-group field-group--wide" id="group-other">
+          <label class="field-label" for="other">
+            <svg class="field-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/></svg>
+            Other Notes <span class="field-optional">(optional)</span>
+          </label>
+          <textarea
+            id="other"
+            name="other"
+            rows="3"
+            placeholder="Any additional observations..."
+            autocomplete="off"
+            maxlength="500"
+          ></textarea>
+          <div class="char-counter" aria-live="polite">
+            <span id="otherCount">0</span>/500
+          </div>
+        </div>
+
+      </div><!-- /.form-grid -->
+
+      <div class="form-actions">
+        <button type="submit" id="submitBtn" class="btn-submit">
+          <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg>
+          <span class="btn-text">Save to Google Sheets</span>
+          <span class="btn-spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+
+    </form>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  </main>
+
+  <script src="env-loader.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
